@@ -1,0 +1,56 @@
+# Without Redis? Run with: --spring.profiles.active=no-redis
+spring:
+  application:
+    name: subrem-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/subrem
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: test@example.com
+    password: testpassword
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  currency:
+    api-url: https://api.frankfurter.app/latest
+  notification:
+    scheduler-interval-ms: 60000
+    processor-interval-ms: 5000
+  oauth:
+    google:
+      # Optional: your Google OAuth client ID (Web/Android/iOS) for token audience check
+      client-id: ${GOOGLE_CLIENT_ID:}
+    apple:
+      # Optional: your Apple Services ID / App Bundle ID for token audience check
+      client-id: ${APPLE_CLIENT_ID:}
+
+application:
+  security:
+    jwt:
+      secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      expiration: 86400000 # 1 day (access token)
+      refresh-expiration: 604800000 # 7 days (refresh token, ms)
+
+server:
+  port: 8080

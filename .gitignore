@@ -1,0 +1,15 @@
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Env / secrets (if any at root)
+.env
+.env.local
+*.local
